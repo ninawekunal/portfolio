@@ -175,10 +175,14 @@ export const experienceTimeline: CareerEntry[] = [
       },
       {
         label: "AI email agent",
-        text: "Built an agent that classifies vendor emails, reads attachments, routes invoices into bill capture and drafts replies for review. It runs on durable SQS jobs with execution leases, evals and model-cost tracking.",
+        text: "Built an agent where the model writes a plan per email and code runs it. Safe steps run alone; replies wait for analyst approval. Durable SQS jobs, leases and idempotency keys make retries safe.",
       },
       {
-        label: "BFF layer",
+        label: "Agent reliability",
+        text: "Saved each job row before its SQS message; a sweeper re-sends unsent jobs and an outbox sends approved replies once. Analysts see four buckets: Needs attention, Waiting, Auto-resolved, Risk.",
+      },
+      {
+        label: "BFF system design",
         text: "Proposed a BFF (Backend for Frontend) layer for our React Router v7 app and built it in one week. It now serves 87 endpoints that join data from several APIs.",
       },
       {
