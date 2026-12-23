@@ -1,5 +1,12 @@
 "use client";
 
+/*
+ * Review guide
+ * Read first: HomeView.
+ * Decisions: the intro line states the current resume title.
+ * Proven by: not tested (the repo has no test suite; lint, typecheck and build cover it).
+ */
+
 import EmailRoundedIcon from "@mui/icons-material/EmailRounded";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
@@ -36,7 +43,7 @@ export function HomeView() {
           sx={{ width: { xs: 160, md: 180 }, height: { xs: 160, md: 180 } }}
         />
         <Typography variant="body2" sx={{ color: alpha(INK, 0.66), maxWidth: 560 }}>
-          Founding full-stack engineer at OpenCFO, an AI-native accounts payable platform, after four years on
+          Lead full-stack engineer at OpenCFO, an AI-native accounts payable platform, after four years on
           partner identity at Expedia. {profile.location}.
         </Typography>
         <Stack direction="row" spacing={0.5}>

@@ -1,3 +1,10 @@
+/*
+ * Review guide
+ * Read first: siteDescription, metadata.
+ * Decisions: the page description states the current resume title.
+ * Proven by: not tested (the repo has no test suite; lint, typecheck and build cover it).
+ */
+
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Space_Grotesk } from "next/font/google";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
@@ -32,7 +39,7 @@ const numericFont = IBM_Plex_Mono({
 
 const siteTitle = "Kunal Ninawe | Product Engineer";
 const siteDescription =
-  "Product engineer who ships the whole surface. Founding full-stack engineer at OpenCFO (AI-native AP/AR), ex-Expedia partner identity. 287 merged PRs, 87 BFF endpoints, 0 to 3,200 tests in 21 weeks.";
+  "Product engineer who ships the whole surface. Lead full-stack engineer at OpenCFO (AI-native AP/AR), ex-Expedia partner identity. 287 merged PRs, 87 BFF endpoints, 0 to 3,200 tests in 21 weeks.";
 
 export const metadata: Metadata = {
   title: siteTitle,
