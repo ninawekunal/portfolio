@@ -1,3 +1,10 @@
+/*
+ * Review guide
+ * Read first: winsHeading, headlineStats, wins.
+ * Decisions: the title matches the current resume, and shared work is worded as shared.
+ * Proven by: not tested (the repo has no test suite; lint, typecheck and build cover it).
+ */
+
 export type WinTheme = "customers" | "speed" | "trust" | "tooling";
 
 export type WinMetric = {
@@ -39,7 +46,7 @@ export type HeadlineStat = {
 };
 
 export const winsHeading = {
-  eyebrow: "Founding engineer at OpenCFO · Apr to Oct 2026",
+  eyebrow: "Lead full-stack engineer at OpenCFO · Apr to Oct 2026",
   title: "Product engineer who ships the whole thing.",
   subtitle: "I build it for the person on the other side of the screen.",
   body: [
@@ -92,7 +99,7 @@ export const wins: Win[] = [
       "A prospect running [[prophet-21]] on their own servers needed [[three-way-match]]: each bill checked against the [[purchase-order]] and the [[goods-receipt]], line by line. There was no test copy of their system we could connect to, and the demo moved three days earlier.",
     action: [
       "Read the customer call transcript and turned one of their habits, booking small price differences to a [[general-ledger]] account, into a real feature: an adjustment line, kept separate from a matched line.",
-      "Wrote a 12-document plan the backend engineer could build against, with every open question numbered.",
+      "Wrote a 12-document plan the backend team could build against, with every open question numbered.",
       "Built the matching on our server in two steps, so the bill and order show immediately and the delivery details fill in behind.",
       "Cut scope out loud at standup: manual upload only, four or five realistic problem cases, lead with a clean match, and hide anything unfinished instead of faking it.",
     ],
@@ -159,10 +166,10 @@ export const wins: Win[] = [
   {
     id: "agent-system",
     theme: "tooling",
-    title: "Built the AI coding setup a three-person team ran on",
+    title: "Built the AI coding setup a four-person team ran on",
     metric: "40 PRs",
     metricLabel: "merged in the busiest week",
-    who: "A three-person team that needed to move like ten.",
+    who: "A four-person team that needed to move like ten.",
     context:
       "We wrote most of our code with [[claude-code]]. Its instructions file had grown to 478 lines, half of it reference material, and it contradicted a second instructions file.",
     action: [
@@ -314,7 +321,7 @@ export const wins: Win[] = [
     action: [
       "Tested the backend directly, outside our app, with two separate logins for the same user.",
       "Found both logins got identical tokens, and signing out on one device signed the user out everywhere. The backend was designed to allow one session per person.",
-      "Wrote it up for the backend engineer as a document with the proof attached, instead of arguing in a group channel.",
+      "Wrote it up for the backend team as a document with the proof attached, instead of arguing in a group channel.",
       "Shipped a workaround on our side anyway, with its cost written down: a signed-out device stays valid for up to an hour.",
     ],
     result:
@@ -455,7 +462,7 @@ export const wins: Win[] = [
     title: "Turned 'the backend is behind' into a ranked to-do list",
     metric: "12 docs",
     metricLabel: "request docs the backend shipped against",
-    who: "The one backend engineer, with a full queue and no clear order.",
+    who: "The backend team, with a full queue and no clear order.",
     context:
       "The collections screens had run ahead of the backend. Only 12 of 23 planned features were really connected, and one section ran entirely on placeholder data even though its real backend was finished.",
     action: [
@@ -558,7 +565,7 @@ export const wins: Win[] = [
       "Built the email-change flow, treating it as a feature.",
       "Worked with the team downstream to connect their systems, when it turned out to be an integration problem.",
       "Accepted, after two fixes that did not hold, that it was a data problem: older portals kept their own copy of each identity, and the copies drifted.",
-      "Set up a pipeline that sends every identity change to the other systems as it happens, instead of relying on one request succeeding.",
+      "Set up, with the downstream team, a pipeline that sends every identity change to the other systems as it happens, instead of relying on one request succeeding.",
     ],
     result:
       "The lockouts were fixed at the source instead of patched system by system, and about 45 percent of email lockout support tickets were resolved.",
@@ -566,7 +573,7 @@ export const wins: Win[] = [
       "I spent the first quarter treating a data problem as a feature problem. Now I start by asking who keeps a copy of the data, and what happens when the copies disagree.",
     metrics: [
       { value: "4–5%", label: "of global users at risk" },
-      { value: "~45%", label: "of mismatches resolved" },
+      { value: "~45%", label: "of email lockout tickets resolved" },
       { value: "2", label: "fixes that did not hold, first" },
     ],
   },

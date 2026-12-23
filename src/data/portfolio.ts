@@ -1,3 +1,10 @@
+/*
+ * Review guide
+ * Read first: profile, experienceTimeline, projects.
+ * Decisions: experience bullets follow the current resume, as plain text (they are not run through RichText).
+ * Proven by: not tested (the repo has no test suite; lint, typecheck and build cover it).
+ */
+
 /**
  * One side project, told the way a reader scans it: why it exists, what it does,
  * what it taught me, how it was built, and how it ships.
@@ -105,7 +112,7 @@ export const profile = {
   tagline: "Product Engineer · Full-stack · AI-native",
   headline: "Product engineer who ships the whole thing, fast, for the person on the other side of the screen.",
   summary:
-    "Founding full-stack engineer at OpenCFO, an AI-native AP/AR platform, after four years owning partner identity at Expedia. I take an ambiguous ask, find out who it is for, write the contract, and ship it in slices. Recent numbers: 287 merged PRs, 87 BFF endpoints, and a test suite from 0 to 3,200 in 21 weeks.",
+    "Lead full-stack engineer at OpenCFO, an AI-native AP/AR platform, after four years owning partner identity at Expedia. I take an ambiguous ask, find out who it is for, write the contract, and ship it in slices. Recent numbers: 287 merged PRs, 87 BFF endpoints, and a test suite from 0 to 3,200 in 21 weeks.",
   audience:
     "Best fit for teams that want one engineer to own a product surface end to end: the screen, the API layer behind it, the deploy, and the customer call that started it.",
   githubUrl: "https://github.com/ninawekunal",
@@ -160,34 +167,30 @@ export const experienceTimeline: CareerEntry[] = [
       "Web security, state management and access control for sensitive data",
     ],
     location: "Seattle, WA",
-    role: "Founding Full Stack Engineer",
+    role: "Lead Full-Stack Engineer",
     period: "April 2026 - October 2026",
     summary:
       "First full-stack hire on an AI-native accounts payable and receivable platform. I owned the web app end to end and sat in the customer calls that shaped it.",
     highlights: [
       {
+        label: "AI email agent",
+        text: "Built an agent that reads vendor emails, routes invoices and drafts replies. It reached ~91% intent accuracy on a labeled test set of 250 emails, and ~95% of its plans passed code checks.",
+      },
+      {
+        label: "Agent reliability",
+        text: "Made the agent safe to crash and retry: leases and idempotency keys stop duplicate actions, a sweeper re-sends lost SQS jobs, and no reply goes out without analyst approval.",
+      },
+      {
+        label: "Document extraction",
+        text: "Built Vertex AI / Gemini extraction that turns 3 document types (invoices, POs and goods receipts) into structured records, with confidence signals and validation for analyst review.",
+      },
+      {
         label: "Web app ownership",
         text: "Owned the web app of an AI-native AP and AR platform from 0 to 10 customers: 287 merged PRs, 136 routes and a test suite grown from 0 to 3,200 tests.",
       },
       {
-        label: "AI document review",
-        text: "Built the UI for AI-extracted invoices, POs and receipts: 10 extracted fields highlighted on the source PDF, background processing for uploads, and an exception-first view for quick review.",
-      },
-      {
-        label: "AI email agent",
-        text: "Built an agent where the model writes a plan per email and code runs it. Safe steps run alone; replies wait for analyst approval. Durable SQS jobs, leases and idempotency keys make retries safe.",
-      },
-      {
-        label: "Agent reliability",
-        text: "Saved each job row before its SQS message; a sweeper re-sends unsent jobs and an outbox sends approved replies once. Analysts see four buckets: Needs attention, Waiting, Auto-resolved, Risk.",
-      },
-      {
         label: "BFF system design",
-        text: "Proposed a BFF (Backend for Frontend) layer for our React Router v7 app and built it in one week. It now serves 87 endpoints that join data from several APIs.",
-      },
-      {
-        label: "Three-way match",
-        text: "Built the match API on the BFF, from 1,087ms to 738ms with a two-phase read and one cached compute. Auto-match runs in web workers, and DOM virtualization keeps the screen fast at ~16K receipts.",
+        text: "Proposed a Backend for Frontend layer and built it in one week. It now serves 87 endpoints, and I cut its three-way match API from 1,087 ms to 738 ms.",
       },
     ],
     stack: [
@@ -221,7 +224,7 @@ export const experienceTimeline: CareerEntry[] = [
       {
         skill: "Performance, measured first",
         whereApplied:
-          "Parsed production Chrome traces with a Node script to find 2.4s of main-thread blocking on the bill review page.",
+          "Parsed production Chrome traces with a Node script to find 2.5s of main-thread blocking on the bill review page.",
         outcome:
           "pdf.js text layer 1.2s to 0, 226 tooltip providers to 1, PDF canvas 58MB to 8.8MB, match API 1,087ms to 738ms.",
       },
@@ -237,7 +240,7 @@ export const experienceTimeline: CareerEntry[] = [
         whereApplied:
           "Designed the CLAUDE.md hierarchy, skills, hooks, review subagents, an authenticated-browser handoff for agents, and an OpenAPI spec-sync bot.",
         outcome:
-          "242 co-authored commits and a peak of 40 PRs merged in one week on a three-person team.",
+          "242 co-authored commits and a peak of 40 PRs merged in one week on a four-person team.",
       },
       {
         skill: "Cross-team influence",
@@ -282,7 +285,7 @@ export const experienceTimeline: CareerEntry[] = [
       },
       {
         name: "Bill review performance",
-        impact: "2.4s of main-thread blocking removed",
+        impact: "2.5s of main-thread blocking removed",
         summary:
           "Traced a frozen 20-page bill from a 145MB Chrome trace: pdf.js text layer, 226 tooltip providers, a measuring collapsible, and 2,932 text spans. Fixed each at the source and windowed the PDF viewer.",
         technologies: ["Chrome tracing", "pdf.js", "React 19", "Radix"],
@@ -322,34 +325,34 @@ export const experienceTimeline: CareerEntry[] = [
     logoSrc: "/logos/expedia-group.svg",
     cardHighlights: [
       "Greenfield features in large-scale distributed systems, shipped to 100K partners",
-      "MFA abuse prevention, risk analysis and user behavior signals",
+      "Migration of ~200 apps off a legacy Vault setup, with 3 other engineers",
       "Identity and access management, root cause analysis, incident investigation and SRE",
     ],
     location: "Seattle, WA",
-    role: "Software Engineer II",
+    role: "Software Development Engineer II",
     period: "May 2022 - April 2026",
     summary:
       "Owned partner identity workflows (login, MFA, password and email reset, account disable) for about 100K partners across four portals, from the React screens to the OAuth and OIDC contracts behind them.",
     highlights: [
       {
         label: "Update Email",
-        text: "Led the project over 2 quarters: built it in TypeScript, React and MobX, wired the downstream team to the APIs, and reached 85% adoption across ~100K partners through 4 Expedia Group partner portals.",
+        text: "Led a 2-quarter project that lets ~100K partners change their sign-in email across 4 portals, and reached 85% adoption. Built it in TypeScript and React, and wired the downstream team to the APIs.",
       },
       {
-        label: "Identity sync",
-        text: "Deployed a Change Data Capture pipeline with the downstream team to fix legacy-portal sync and lockouts; with identity sync it resolved ~45% of email lockout support tickets.",
+        label: "Lockout fix",
+        text: "Rolled back a release that locked out ~6,000 partners and shipped the interim fix alone. Then built data sync (CDC) with the downstream team, which resolved ~45% of email lockout tickets.",
       },
       {
-        label: "Backend services",
+        label: "Vault migration",
+        text: "Migrated ~200 Java, Spring, Kotlin and Lambda apps off a legacy Vault setup with 3 other engineers across ~15 teams, with automated scripts and e2e test deploys.",
+      },
+      {
+        label: "Microservices",
         text: "Built Kotlin and Java services with GraphQL and REST APIs, plus gRPC APIs on a Zanzibar-style permission model with contract tests for downstream teams.",
       },
       {
-        label: "On-call",
-        text: "Carried L3 on-call across time zones for ~6 P1 services and was SME for 4 more; request tracing, SRE alerts and RCAs cut support requests ~20%.",
-      },
-      {
-        label: "Deployments",
-        text: "Shipped through Spinnaker to an internal Kubernetes cluster with Istio sidecars; feature flags and progressive rollout cut deployment incidents ~25%.",
+        label: "Reliability",
+        text: "Carried L3 on-call for ~6 P1 services. Tracing, alerts and root cause analysis cut support requests ~20%; feature flags and progressive rollout cut deployment incidents ~25%.",
       },
     ],
     stack: ["React", "TypeScript", "Node.js", "Hapi", "GraphQL", "OIDC", "Kubernetes", "Istio", "Splunk"],
@@ -412,7 +415,7 @@ export const experienceTimeline: CareerEntry[] = [
           "Contract tests across teams reduce integration regressions during high-trust changes.",
         ],
         metrics: [
-          { label: "Identity bugs reduced", value: "~45%" },
+          { label: "Lockout tickets resolved", value: "~45%" },
           { label: "Domain boundary", value: "Multi-system sync" },
         ],
       },
