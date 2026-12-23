@@ -1,7 +1,7 @@
 /*
  * Review guide
  * Read first: winsHeading, headlineStats, wins.
- * Decisions: titles and team size match the current resume.
+ * Decisions: the title matches the current resume, and shared work is worded as shared.
  * Proven by: not tested (the repo has no test suite; lint, typecheck and build cover it).
  */
 
@@ -462,7 +462,7 @@ export const wins: Win[] = [
     title: "Turned 'the backend is behind' into a ranked to-do list",
     metric: "12 docs",
     metricLabel: "request docs the backend shipped against",
-    who: "Two backend engineers, with a full queue and no clear order.",
+    who: "The backend team, with a full queue and no clear order.",
     context:
       "The collections screens had run ahead of the backend. Only 12 of 23 planned features were really connected, and one section ran entirely on placeholder data even though its real backend was finished.",
     action: [

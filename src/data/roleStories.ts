@@ -37,7 +37,7 @@ export const roleStories: Record<string, RoleStory[]> = {
         "Built an agent that classifies each message, reads the attachments and finds the vendor.",
         "Routed invoices straight into bill capture, and drafted replies that a person approves before anything is sent.",
         "Ran it on durable SQS jobs with execution leases and recoverable action plans, so a crash mid-step picks up where it stopped.",
-        "Added attachment scanning, and worked with the backend team on evals, so a change to the prompt shows up as a number.",
+        "Added attachment scanning and evals, so a change to the prompt shows up as a number.",
       ],
       result:
         "It grew out of an inbox assistant demo I built for a prospect in four days, and became a real part of the product.",
