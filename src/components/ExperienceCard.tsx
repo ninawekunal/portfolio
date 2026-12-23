@@ -1,5 +1,12 @@
 "use client";
 
+/*
+ * Review guide
+ * Read first: ExperienceCard.
+ * Decisions: company cards are taller from sm to lg, to leave room for the date on its own line.
+ * Proven by: not tested (the repo has no test suite; checked in the browser at several widths).
+ */
+
 import { FlipCard } from "@/components/FlipCard";
 import { resolveBrandIcon } from "@/components/TechnologyPin";
 import {
@@ -69,7 +76,7 @@ export function ExperienceCard({ entry }: { entry: CareerEntry }) {
       backLabel={`${entry.company} · highlights`}
       backLines={entry.cardHighlights}
       actions={[{ label: "Read the full story", href: `/experience/${entry.slug}/` }]}
-      height={{ xs: 236, md: 226 }}
+      height={{ xs: 236, sm: 284, lg: 226 }}
     />
   );
 }

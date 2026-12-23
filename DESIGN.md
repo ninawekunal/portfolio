@@ -78,6 +78,7 @@ Build pages from the shared pieces before writing new ones:
 - `SiteNav`: sticky bar with the name on the left, text links on the right, and a page picker menu on phones (`md` breakpoint).
 - `FlipCard`: tap-to-flip card with a front and a back.
   The card itself never navigates; only the links on its back do.
+  The date sits beside the logo, and wraps under it when both do not fit.
   The face being hidden is set to `visibility: hidden` at the halfway point, because Safari ignores `backface-visibility` on nested layers.
   Do not remove that.
 - `RichText`: renders copy with `[[glossary-id]]` markers from `src/data/glossary.ts`.

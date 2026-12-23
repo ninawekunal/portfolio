@@ -1,5 +1,12 @@
 "use client";
 
+/*
+ * Review guide
+ * Read first: the logo and cornerMeta row in FlipCard.
+ * Decisions: the date wraps under the logo when both do not fit, so they never overlap.
+ * Proven by: not tested (the repo has no test suite; checked in the browser at several widths).
+ */
+
 import { useState, type MouseEvent } from "react";
 import NextLink from "next/link";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
@@ -91,7 +98,7 @@ export type FlipCardProps = {
   backLines: string[];
   /** Links on the back. The card itself never navigates; only these do. */
   actions?: FlipAction[];
-  height?: { xs: number; md: number };
+  height?: { xs: number; sm?: number; md?: number; lg?: number };
 };
 
 function ActionLink({ action, accent }: { action: FlipAction; accent: string }) {
@@ -211,14 +218,15 @@ export function FlipCard({
                 </Typography>
               </Stack>
             ) : (
-              <Stack direction="row" alignItems="flex-start" justifyContent="space-between" spacing={1}>
-                <Stack direction="row" alignItems="center" sx={{ height: 40, minWidth: 0 }}>
+              // Wraps, so on a narrow card the date drops to its own line instead of covering the logo.
+              <Stack direction="row" alignItems="flex-start" justifyContent="space-between" flexWrap="wrap" columnGap={1}>
+                <Stack direction="row" alignItems="center" sx={{ height: 40, flexShrink: 0 }}>
                   {logoSrc ? (
                     <CardMedia
                       component="img"
                       src={withBasePath(logoSrc)}
                       alt=""
-                      sx={{ maxHeight: { xs: 24, md: 28 }, maxWidth: { xs: 140, md: 160 }, width: "auto", objectFit: "contain" }}
+                      sx={{ maxHeight: { xs: 24, md: 28 }, maxWidth: { xs: 120, sm: 140 }, width: "auto", objectFit: "contain" }}
                     />
                   ) : (
                     <Stack
