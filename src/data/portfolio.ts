@@ -173,24 +173,32 @@ export const experienceTimeline: CareerEntry[] = [
       "First full-stack hire on an AI-native accounts payable and receivable platform. I owned the web app end to end and sat in the customer calls that shaped it.",
     highlights: [
       {
+        label: "Web app ownership",
+        text: "Owned the web app of an AI-native AP and AR platform from 0 to 10 paying customers. Introduced a manifest-based design system and an async workflow that resolves backend OpenAPI contract drift. Improved perceived UX with real-time status for long-running tasks (SSE) and an AI chat interface for AP and AR queries.",
+      },
+      {
         label: "AI email agent",
-        text: "Built an agent that reads vendor emails, routes invoices and drafts replies. It reached ~91% intent accuracy on a labeled test set of 250 emails, and ~95% of its plans passed code checks.",
+        text: "Built a pipeline that classifies email intent (~91% classification accuracy on 250 labeled emails) and proposes code-verified JSON steps for document extraction or email drafts, with risky or incomplete steps flagged for analyst approval. Handled ~25 emails a day and cut analyst review time by ~10 hours a week.",
       },
       {
         label: "Agent reliability",
-        text: "Made the agent safe to crash and retry: leases and idempotency keys stop duplicate actions, a sweeper re-sends lost SQS jobs, and no reply goes out without analyst approval.",
+        text: "Designed fault-tolerant retries with leases, idempotency keys and SQS job recovery. Added plan validation (~95% passed), code-based evidence checks, failure-rate alerts and a confusion matrix of plans analysts revert.",
       },
       {
         label: "Document extraction",
-        text: "Built Vertex AI / Gemini extraction that turns 3 document types (invoices, POs and goods receipts) into structured records, with confidence signals and validation for analyst review.",
+        text: "Built Vertex AI / Gemini extraction that turns invoices, POs and goods receipts into structured records. Built a PDF highlighter (React, pdf.js) that finds each extracted value in the source document by text search, highlighting ~88% of fields correctly for analyst review.",
       },
       {
-        label: "Web app ownership",
-        text: "Owned the web app of an AI-native AP and AR platform from 0 to 10 customers: 287 merged PRs, 136 routes and a test suite grown from 0 to 3,200 tests.",
+        label: "BFF architecture",
+        text: "Proposed and built a Backend for Frontend layer, replacing browser-stored login tokens with httpOnly cookies and RBAC for SOC compliance. Fixed N+1 API calls in the SPA through server-side aggregation, which now serves AP and AR flows for 10 live customers.",
       },
       {
-        label: "BFF system design",
-        text: "Proposed a Backend for Frontend layer and built it in one week. It now serves 87 endpoints, and I cut its three-way match API from 1,087 ms to 738 ms.",
+        label: "Three-way match",
+        text: "Used client discovery calls to shape 3-way match screens and an exception-driven analysis experience around existing finance processes. Proactively introduced auto-match while the backend caught up, and added monitors for performance metrics and user behavior.",
+      },
+      {
+        label: "Performance",
+        text: "Used Chrome profiler traces to find inefficiencies in the bill review PDF canvas layer. Removed 2.5s of UI blocking and cut page load time to under 400 ms with PDF page virtualization and an on-demand text layer.",
       },
     ],
     stack: [
@@ -335,24 +343,24 @@ export const experienceTimeline: CareerEntry[] = [
       "Owned partner identity workflows (login, MFA, password and email reset, account disable) for about 100K partners across four portals, from the React screens to the OAuth and OIDC contracts behind them.",
     highlights: [
       {
-        label: "Update Email",
-        text: "Led a 2-quarter project that lets ~100K partners change their sign-in email across 4 portals, and reached 85% adoption. Built it in TypeScript and React, and wired the downstream team to the APIs.",
+        label: "Core ownership",
+        text: "Owned the TypeScript, React and GraphQL experience layer for Dashboard, Authentication and Email Update, which reached 85% adoption across ~100K partners within 2 weeks of release. Shipped with 92% unit and e2e test coverage with feature flags for critical paths, and verified adoption through clickstream metrics.",
       },
       {
         label: "Lockout fix",
-        text: "Rolled back a release that locked out ~6,000 partners and shipped the interim fix alone. Then built data sync (CDC) with the downstream team, which resolved ~45% of email lockout tickets.",
+        text: "Proposed and shipped an async API that resolved most email lockouts, the cause of ~45% of identity support tickets. Then authored the technical solution doc for a long-term data sync fix (CDC) that also covered cross-portal accounts.",
       },
       {
-        label: "Vault migration",
-        text: "Migrated ~200 Java, Spring, Kotlin and Lambda apps off a legacy Vault setup with 3 other engineers across ~15 teams, with automated scripts and e2e test deploys.",
+        label: "Cross-org initiatives",
+        text: "Migrated ~200 Java, Spring, Kotlin and Lambda apps off legacy Vault across ~15 teams in 3-4 weeks with no production downtime, proactively adding e2e tests to verify the migration. Also migrated legacy users from 4 partner portals to One Identity with automated sync scripts.",
       },
       {
         label: "Microservices",
-        text: "Built Kotlin and Java services with GraphQL and REST APIs, plus gRPC APIs on a Zanzibar-style permission model with contract tests for downstream teams.",
+        text: "Built Kotlin and Java services on Spring & Dropwizard that hosted gRPC APIs on a Zanzibar-style permission model for partner-property relations with 93% integration + unit test coverage for downstream teams.",
       },
       {
         label: "Reliability",
-        text: "Carried L3 on-call for ~6 P1 services. Tracing, alerts and root cause analysis cut support requests ~20%; feature flags and progressive rollout cut deployment incidents ~25%.",
+        text: "Served as L3 on-call and SME for P1 Identity services. Authored several RCA docs (root cause analysis) for identity incidents and conducted IP & geo-based user risk analysis for MFA users across 5 deployment regions to prevent toll fraud for riskier countries.",
       },
     ],
     stack: ["React", "TypeScript", "Node.js", "Hapi", "GraphQL", "OIDC", "Kubernetes", "Istio", "Splunk"],
@@ -369,7 +377,7 @@ export const experienceTimeline: CareerEntry[] = [
         whereApplied:
           "Defined REST and GraphQL contracts for cross-domain email updates with centralized identity services.",
         outcome:
-          "Fixed identity sync across portals and resolved roughly 45% of email lockout support tickets.",
+          "Resolved most email lockouts, the cause of roughly 45% of identity support tickets.",
       },
       {
         skill: "MFA and risk controls",
@@ -405,7 +413,7 @@ export const experienceTimeline: CareerEntry[] = [
       },
       {
         name: "Cross-Domain Email Update Platform",
-        impact: "Resolved roughly 45% of email lockout support tickets",
+        impact: "Resolved most email lockouts, the cause of roughly 45% of identity support tickets",
         summary:
           "Designed and delivered centralized email-update flows spanning decoupled systems so account state stayed synchronized and support incidents dropped.",
         technologies: ["REST", "GraphQL", "Node.js", "Java", "Centralized identity services"],
@@ -415,7 +423,7 @@ export const experienceTimeline: CareerEntry[] = [
           "Contract tests across teams reduce integration regressions during high-trust changes.",
         ],
         metrics: [
-          { label: "Lockout tickets resolved", value: "~45%" },
+          { label: "Identity tickets caused by lockouts", value: "~45%" },
           { label: "Domain boundary", value: "Multi-system sync" },
         ],
       },
@@ -454,12 +462,12 @@ export const experienceTimeline: CareerEntry[] = [
       "Built backend APIs and async workflows for user-facing traffic products with a strong focus on cloud reliability and responsiveness.",
     highlights: [
       {
-        label: "Connected Vehicle Platform",
-        text: "Built AWS Lambda and API Gateway services, ElastiCache caching and CloudFormation stacks.",
+        label: "Caching",
+        text: "Replaced DynamoDB with ElastiCache across serverless AWS APIs (Lambda, API Gateway) and gave the engineering team the data for latency improvements and cost analysis.",
       },
       {
-        label: "Latency and cost",
-        text: "Moved latency-sensitive reads from DynamoDB to ElastiCache, and made logging asynchronous with Kinesis Firehose, S3 and CloudWatch.",
+        label: "Async logging",
+        text: "Owned an async logging project on CloudFormation that ingests logs from APIs, MQ brokers and Lambdas, using Python, Kinesis Firehose, S3 and CloudWatch. Added new stacks for Amazon MQ, VPCs, EC2 and IAM roles.",
       },
     ],
     stack: ["AWS Lambda", "ECS", "API Gateway", "CloudFormation", "ElastiCache", "Kinesis", "S3"],
@@ -476,7 +484,7 @@ export const experienceTimeline: CareerEntry[] = [
         whereApplied:
           "Shifted storage patterns from DynamoDB to ElastiCache for performance-sensitive paths.",
         outcome:
-          "Improved response time and reduced operating costs for key backend flows.",
+          "Gave the engineering team the data for latency improvements and cost analysis.",
       },
       {
         skill: "Infrastructure as code",
@@ -489,7 +497,7 @@ export const experienceTimeline: CareerEntry[] = [
     projects: [
       {
         name: "Cloud API and Batch Workflow Modernization",
-        impact: "Lower latency and lower infrastructure cost",
+        impact: "Caching data the team used for latency and cost decisions",
         summary:
           "Delivered scalable backend APIs with resilient async processing and improved infra automation for traffic-product workloads.",
         technologies: ["AWS Lambda", "ECS", "API Gateway", "CloudFormation", "ElastiCache", "Kinesis"],
@@ -499,8 +507,8 @@ export const experienceTimeline: CareerEntry[] = [
           "Infrastructure as code accelerates both incident response and product iteration.",
         ],
         metrics: [
-          { label: "Primary impact", value: "Latency down" },
-          { label: "Cost profile", value: "Optimized" },
+          { label: "Storage change", value: "DynamoDB to ElastiCache" },
+          { label: "Infrastructure", value: "CloudFormation" },
         ],
       },
     ],

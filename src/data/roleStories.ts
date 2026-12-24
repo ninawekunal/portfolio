@@ -103,12 +103,12 @@ export const roleStories: Record<string, RoleStory[]> = {
         "Deployed the CDC pipeline with them, and added request tracing, SRE alerts and adoption tracking.",
       ],
       result:
-        "85% adoption across about 100K partners on four portals. Identity sync plus CDC resolved about 45% of email lockout support tickets.",
+        "85% adoption across about 100K partners within two weeks of release. Email lockouts had caused about 45% of identity support tickets, and the interim fix resolved most of them. The CDC pipeline was the long-term fix.",
       learning:
         "I had estimated the lockout risk before release, but I raised it as a request. Now, when I can measure the blast radius, I make the fix a release gate instead.",
       metrics: [
         { value: "85%", label: "adoption across 4 portals" },
-        { value: "~45%", label: "of lockout tickets resolved" },
+        { value: "~45%", label: "of identity tickets came from lockouts" },
         { value: "~100K", label: "partners" },
       ],
     },
@@ -136,7 +136,7 @@ export const roleStories: Record<string, RoleStory[]> = {
         "Automated the migration with scripts and bundled the vulnerability patches in.",
         "Ran an end-to-end test deploy before each change landed.",
       ],
-      result: "The org migrated without each team having to stop and learn the new setup.",
+      result: "The org migrated in 3-4 weeks with no production downtime, and no team had to stop and learn the new setup.",
       metrics: [
         { value: "~200", label: "apps migrated" },
         { value: "~15", label: "teams" },

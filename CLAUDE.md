@@ -53,7 +53,7 @@ Any static asset URL from `public/` (images, the resume PDF, logos) must go thro
 - **Numbers come from the private career repo** (`WINS.md`, `BULLET-BANK.md`), not from this one.
   When a metric changes there, update `wins.ts`, `portfolio.ts` and the resume together.
 - **Resume PDF** is `public/Kunal-Ninawe-Resume.pdf`.
-  It is built elsewhere (the job-search-engine repo's `base-v7` role) and copied in.
+  It is built elsewhere (the job-search-engine repo's `base-v8` role, `Base-v8/generated/`) and copied in.
   Do not edit it by hand, and keep its bullets aligned with the OpenCFO entry in `portfolio.ts`.
 - This repo is **public**: no private career material, interview notes or unreleased numbers.
 - `README.md` says `ExperienceSection.tsx` holds `REQUESTED_MILESTONES` / `EXPERIENCE_SEGMENT_TOKENS` that must match `experienceTimeline`.

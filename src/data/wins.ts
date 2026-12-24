@@ -50,7 +50,7 @@ export const winsHeading = {
   title: "Product engineer who ships the whole thing.",
   subtitle: "I build it for the person on the other side of the screen.",
   body: [
-    "OpenCFO is an AI-native accounts payable and receivable platform. I joined as the first full-stack hire and owned the web app while the company went from 0 to 10 customers.",
+    "OpenCFO is an AI-native accounts payable and receivable platform. I joined as the first full-stack hire and owned the web app while the company went from 0 to 10 paying customers.",
     "Before that I spent four years owning partner identity at Expedia for about 100K partners.",
     "I like ambiguous problems, short feedback loops, and knowing who the user is before I open the editor.",
   ],
@@ -557,7 +557,7 @@ export const wins: Win[] = [
     company: "Expedia",
     title: "Stopped partners getting locked out of their own accounts",
     metric: "~45%",
-    metricLabel: "of email lockout tickets resolved",
+    metricLabel: "of identity support tickets came from these lockouts",
     who: "A hotel partner who changed their email address and then could not log in.",
     context:
       "At Expedia, partners and travellers could share one account. When a partner changed their email, other Expedia systems did not always follow, and people were locked out. We measured 4 to 5 percent of users worldwide at risk.",
@@ -568,12 +568,12 @@ export const wins: Win[] = [
       "Set up, with the downstream team, a pipeline that sends every identity change to the other systems as it happens, instead of relying on one request succeeding.",
     ],
     result:
-      "The lockouts were fixed at the source instead of patched system by system, and about 45 percent of email lockout support tickets were resolved.",
+      "These lockouts had caused about 45 percent of identity support tickets. The interim fix resolved most of them, and the pipeline then fixed the cause at the source instead of system by system.",
     learning:
       "I spent the first quarter treating a data problem as a feature problem. Now I start by asking who keeps a copy of the data, and what happens when the copies disagree.",
     metrics: [
       { value: "4–5%", label: "of global users at risk" },
-      { value: "~45%", label: "of email lockout tickets resolved" },
+      { value: "~45%", label: "of identity support tickets came from lockouts" },
       { value: "2", label: "fixes that did not hold, first" },
     ],
   },
